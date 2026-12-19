@@ -18,16 +18,16 @@ With Python 3.12 and [uv](https://docs.astral.sh/uv/) installed, run these comma
 ```sh
 git clone https://github.com/emarco177/langchain-docs-mcp-server.git
 cd langchain-docs-mcp-server
-uv run --python 3.12 --with-requirements requirements.txt fastmcp inspect docs.py:server
+uv run --no-build --python 3.12 --with-requirements requirements.txt fastmcp inspect docs.py:server
 ```
 
 The inspection should list both tools. To serve them over Streamable HTTP, run the following and leave the terminal open.
 
 ```sh
-uv run --python 3.12 --with-requirements requirements.txt fastmcp run docs.py:server --transport http --host 127.0.0.1 --port 8000
+uv run --no-build --python 3.12 --with-requirements requirements.txt fastmcp run docs.py:server --transport http --host 127.0.0.1 --port 8000
 ```
 
-Connect your MCP client to `http://127.0.0.1:8000/mcp`. For a client that launches its own stdio process, use `uv run --python 3.12 --with-requirements requirements.txt python docs.py` from the repository root.
+Connect your MCP client to `http://127.0.0.1:8000/mcp`. For a client that launches its own stdio process, use `uv run --no-build --python 3.12 --with-requirements requirements.txt python docs.py` from the repository root.
 
 ## Deploy from GitHub
 
