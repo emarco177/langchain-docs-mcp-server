@@ -13,28 +13,29 @@ Pass a URL returned by the first tool to the second. The server reads only from 
 
 ## Run locally
 
-With Python 3.12 and [uv](https://docs.astral.sh/uv/) installed, run these commands from a terminal.
+With [uv](https://docs.astral.sh/uv/) installed, run these commands from a terminal.
 
 ```sh
 git clone https://github.com/emarco177/langchain-docs-mcp-server.git
 cd langchain-docs-mcp-server
-uv run --no-build --python 3.12 --with-requirements requirements.txt fastmcp inspect docs.py:server
+uv sync --locked
+uv run --locked fastmcp inspect docs.py:server
 ```
 
-The inspection should list both tools. To serve them over Streamable HTTP, run the following and leave the terminal open.
+The project selects Python 3.12. [pyproject.toml](pyproject.toml) declares FastMCP and HTTPX. [uv.lock](uv.lock) pins the resolved packages. The inspection should list both tools. To serve them over Streamable HTTP, run the following and leave the terminal open.
 
 ```sh
-uv run --no-build --python 3.12 --with-requirements requirements.txt fastmcp run docs.py:server --transport http --host 127.0.0.1 --port 8000
+uv run --locked fastmcp run docs.py:server --transport http --host 127.0.0.1 --port 8000
 ```
 
-Connect your MCP client to `http://127.0.0.1:8000/mcp`. For a client that launches its own stdio process, use `uv run --no-build --python 3.12 --with-requirements requirements.txt python docs.py` from the repository root.
+Connect your MCP client to `http://127.0.0.1:8000/mcp`. For a client that launches its own stdio process, use `uv run --locked python docs.py` from the repository root.
 
 ## Deploy from GitHub
 
 1. Fork this repository and sign in to [FastMCP Gateway](https://horizon.prefect.io/).
 2. Choose **MCP Servers → Add server → Hosted**. Review the GitHub app permissions and grant access to your fork.
-3. Select the fork on `main`. Choose a unique server name. Both files are at the repository root.
-4. Use `docs.py:server` as the entry point. Here, `server` is the FastMCP instance in [docs.py](docs.py). Use [requirements.txt](requirements.txt) for dependencies. The server needs no API keys or environment variables.
+3. Select the fork on `main`. Choose a unique server name. The server and its dependencies are at the repository root.
+4. Use `docs.py:server` as the entry point. Here, `server` is the FastMCP instance in [docs.py](docs.py). Under **Use a different file**, enter [uv.lock](uv.lock) for dependencies. Keep [pyproject.toml](pyproject.toml) beside it. The server needs no API keys or environment variables.
 5. Review the hosting plan, then choose **Deploy Server**. When the deployment is live, copy the full URL ending in `/mcp`. Keep Gateway authentication enabled and check **Access → Members** and **Permissions** before sharing.
 
 ## Connect Deep Agents Code
